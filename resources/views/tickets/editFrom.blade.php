@@ -1,8 +1,6 @@
 @extends ("layouts.app")
 @section("content")
 
-
-
 <body>
     <form>
         <label>Taak Naam</label>
