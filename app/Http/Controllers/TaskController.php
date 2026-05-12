@@ -6,15 +6,61 @@ use App\Models\Task;
 
 class TaskController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $tasks = Task::query()
-            ->where('user_id', 1)
-            ->where('status', 0)
-            ->orderBy('prioriteit', 'desc')
-            ->get();
+        $sort = $request->query('sort');
 
-        return view('tickets.tasks', compact('tasks'));
+        $tasksNietAf = Task::query()
+            ->where('user_id', 1)
+            ->where('status', 0);
+        $tasksAf = Task::query()
+            ->where('user_id', 1)
+            ->where('status', 1);
+
+        switch ($sort) {
+            case 'prioriteit_Asc':
+                $tasksNietAf->orderBy('prioriteit', 'asc');
+                $tasksAf->orderBy('prioriteit', 'asc');
+                break;
+
+            case 'prioriteit_Desc':
+                $tasksNietAf->orderBy('prioriteit', 'desc');
+                $tasksAf->orderBy('prioriteit', 'desc');
+                break;
+
+            case 'date_Asc':
+                $tasksNietAf->orderBy('created_at', 'asc');
+                $tasksAf->orderBy('created_at', 'asc');
+                break;
+
+            case 'date_Desc':
+                $tasksNietAf->orderBy('created_at', 'desc');
+                $tasksAf->orderBy('created_at', 'desc');
+                break;
+
+            case 'deadline_Asc':
+                $tasksNietAf->orderBy('deadline', 'asc');
+                $tasksAf->orderBy('deadline', 'asc');
+                break;
+
+            case 'deadline_Desc':
+                $tasksNietAf->orderBy('deadline', 'desc');
+                $tasksAf->orderBy('deadline', 'desc');
+                break;
+
+            default:
+                $tasksNietAf->orderBy('prioriteit', 'desc');
+                $tasksAf->orderBy('prioriteit', 'desc');
+                break;
+        }
+
+        $tasksNietAf = $tasksNietAf->get();
+        $tasksAf = $tasksAf->get();
+
+        return view('tickets.tasks', [
+            'tasksNietAf' => $tasksNietAf,
+            'tasksAf' => $tasksAf   
+        ]);
     }
 
     public function create()
