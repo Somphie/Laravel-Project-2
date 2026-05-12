@@ -4,35 +4,31 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-use App\Models\User;
+use App\Models\Task;
 
-class UserSeeder extends Seeder
+class TaskSeeder extends Seeder
 {
     /**
      * Run the database seeds.
      */
     public function run(): void
     {
-        User::create([
-            'id' => 1,
-            'name' => 'sam',
-            'email' => 'sam@test.nl',
-            'password' => 'password',
-            'isAdmin' => true,
+        Task::create([
+            'user_id' => 1,
+            'naam' => 'Task 1',
+            'content' => 'Content for Task 1',
+            'status' => 0,
+            'prioriteit' => 2,
+            'deadline' => now()->addDays(7),
         ]);
-        User::create([
-            'id' => 2,
-            'name' => 'sophie',
-            'email' => 'sophie@test.nl',
-            'password' => 'password',
-            'isAdmin' => true,
-        ]);
-        User::create([
-            'id' => 3,
-            'name' => 'bram',
-            'email' => 'bram@test.nl',
-            'password' => 'password',
-            'isAdmin' => true,
+        
+        Task::create([
+            'user_id' => 1,
+            'naam' => 'Task 2',
+            'content' => 'Content for Task 2',
+            'status' => 1,
+            'prioriteit' => 1,
+            'deadline' => now()->addDays(7),
         ]);
     }
 }
