@@ -4,29 +4,37 @@
 
 
     <body class="bg-zinc-800 text-center">
-        <nav class="bg-zinc-600 w-full h-20 " ></nav>
+        <nav class="bg-zinc-600 w-full h-20 "></nav>
         <div class="w-full h-158 place-content-center">
-            <form class="bg-zinc-500 flex flex-row justify-evenly w-8/9 mx-auto h-7/8 rounded-lg text-xl">
+            <form action="{{ route('tasks.update', $task->id) }}" method="POST"
+                class="bg-zinc-500 flex flex-row justify-evenly w-8/9 mx-auto h-7/8 rounded-lg text-xl">
+                @csrf
+                @method('PUT')
+
 
                 <div id="leftForm" class="flex flex-col">
                     <label class="text-2xl text-white">Taak Naam</label>
-                    <input class="bg-zinc-400 w-140 h-25 rounded-lg text-white shadow-lg" name="Name" type="text " required>
+                    <input class="bg-zinc-400 w-140 h-25 rounded-lg text-white shadow-lg" name="naam" type="text"
+                        value="{{ $task->naam }}" required>
 
                     <label class="text-2xl text-white">Beschrijving</label>
-                    <input class="bg-zinc-400 w-140 h-90 rounded-lg text-white shadow-lg " name="Description" type="text">
+                    <input class="bg-zinc-400 w-140 h-90 rounded-lg text-white shadow-lg " name="content" type="text"
+                        value="{{ $task->content }}">
                 </div>
                 <div class="flex flex-col">
                     <label class="text-2xl text-white">Deadline</label>
-                    <input class="bg-zinc-400 w-140 h-25 rounded-lg text-white shadow-lg" name="Deadline" type="Date">
+                    <input class="bg-zinc-400 w-140 h-25 rounded-lg text-white shadow-lg" name="deadline" type="date"
+                        value="{{ $task->deadline }}">
 
                     <label class="text-2xl text-white">Priotiteit</label>
-                    <select class="bg-zinc-400 w-140 h-25 rounded-lg mb-20 text-white shadow-lg" name="priority" required>
-                        <option value="0">low</option> 
-                        <option value="1">medium</option>
-                        <option value="2">high</option>
+                    <select class="bg-zinc-400 w-140 h-25 rounded-lg mb-20 text-white shadow-lg" name="prioriteit" required>
+                        <option value="0" {{ $task->prioriteit == 0 ? 'selected' : '' }}>low</option>
+                        <option value="1" {{ $task->prioriteit == 1 ? 'selected' : '' }}>medium</option>
+                        <option value="2" {{ $task->prioriteit == 2 ? 'selected' : '' }}>high</option>
                     </select>
 
-                    <button class="bg-blue-900 w-140 h-25 rounded-lg text-white shadow-lg text-2xl mb-5" type="submit">Taak oplsaan</button>
+                    <button class="bg-blue-900 w-140 h-25 rounded-lg text-white shadow-lg text-2xl mb-5" type="submit">Taak
+                        oplsaan</button>
                     <button class="bg-red-950 w-140 h-15 rounded-lg text-white shadow-lg text-2xl ">Verwijderen</button>
                 </div>
 

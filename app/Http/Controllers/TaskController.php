@@ -40,12 +40,13 @@ class TaskController extends Controller
     public function edit($id)
     {
         $task = Task::findOrFail($id);
-        return view('tickets.editFrom', compact('task'));
+        return view('tickets.editForm', compact('task'));
     }
 
     public function update(Request $request, $id)
     {
         $task = Task::findOrFail($id);
+        // dd($task);
 
         $validated = $request->validate([
             'naam' => 'required|string|max:255',
@@ -53,6 +54,10 @@ class TaskController extends Controller
             'prioriteit' => 'required|integer|min:0|max:2',
             'deadline' => 'nullable|date',
         ]);
+
+
+
+        // dd($validated);
 
         $task->update($validated);
 
