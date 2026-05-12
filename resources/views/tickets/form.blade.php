@@ -6,8 +6,8 @@
     <body class="bg-zinc-800 text-center">
         <nav class="bg-zinc-600 w-full h-20 " ></nav>
         <div class="w-full h-158 place-content-center">
-            <form class="bg-zinc-500 flex flex-row justify-evenly w-8/9 mx-auto h-7/8 rounded-lg text-xl">
-
+            <form action="{{ route('tickets.store') }}" method="POST" class="bg-zinc-500 flex flex-row justify-evenly w-8/9 mx-auto h-7/8 rounded-lg text-xl">
+                 @csrf
                 <div id="leftForm" class="flex flex-col">
                     <label class="text-2xl text-white">Taak Naam</label>
                     <input class="bg-zinc-400 w-140 h-25 rounded-lg text-white shadow-lg" name="Name" type="text " required>
