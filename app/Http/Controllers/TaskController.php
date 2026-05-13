@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 use App\Models\Task;
 
@@ -11,10 +12,10 @@ class TaskController extends Controller
         $sort = $request->query('sort');
 
         $tasksNietAf = Task::query()
-            ->where('user_id', 1)
+            ->where('user_id', auth()->id())
             ->where('status', 0);
         $tasksAf = Task::query()
-            ->where('user_id', 1)
+            ->where('user_id', auth()->id())
             ->where('status', 1);
 
         switch ($sort) {
@@ -76,7 +77,7 @@ class TaskController extends Controller
             'deadline' => 'nullable|date',
         ]);
 
-        $validated['user_id'] = 1;
+        $validated['user_id'] = auth()->id();
         $validated['status'] = 0;
 
         Task::create($validated);

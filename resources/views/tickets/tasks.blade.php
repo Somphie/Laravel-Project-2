@@ -17,6 +17,13 @@
                 <option value="deadline_Desc" {{ request('sort') == 'deadline_Desc' ? 'selected' : '' }}>Deadline DESCENDING
                 </option>
             </select>
+        </form> <!-- de logout knop zet deze in de header wanneer je die hebt -->
+        <form action="{{ route('logout') }}" method="POST" style="display: inline;">
+            @csrf
+            <button type="submit"
+                style="background: none; border: none; color: blue; text-decoration: underline; cursor: pointer; padding: 0;">
+                Uitloggen
+            </button>
         </form>
         <div> <!-- maak deze zodat beide lijsten naast elkaar staan -->
             <div class="flex justify-center">
