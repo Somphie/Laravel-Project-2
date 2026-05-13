@@ -9,6 +9,10 @@ class TaskController extends Controller
 {
     public function index(Request $request)
     {
+        if (Auth::user()->isAdmin) {
+            return $this->adminIndex($request);
+        }
+
         $sort = $request->query('sort');
 
         $tasksNietAf = Task::query()
@@ -60,7 +64,7 @@ class TaskController extends Controller
 
         return view('tickets.tasks', [
             'tasksNietAf' => $tasksNietAf,
-            'tasksAf' => $tasksAf   
+            'tasksAf' => $tasksAf
         ]);
     }
 
@@ -116,14 +120,64 @@ class TaskController extends Controller
     public function search()
     {
     }
-    public function sortByPriority()
-    {
-    }
 
     //admin
 
-    public function adminIndex()
+    public function adminIndex(Request $request)
     {
+        $sort = $request->query('sort');
+
+        $tasksNietAf = Task::query()
+            ->with('user')
+            ->where('status', 0);
+        $tasksAf = Task::query()
+            ->with('user')
+            ->where('status', 1);
+
+        switch ($sort) {
+            case 'prioriteit_Asc':
+                $tasksNietAf->orderBy('prioriteit', 'asc');
+                $tasksAf->orderBy('prioriteit', 'asc');
+                break;
+
+            case 'prioriteit_Desc':
+                $tasksNietAf->orderBy('prioriteit', 'desc');
+                $tasksAf->orderBy('prioriteit', 'desc');
+                break;
+
+            case 'date_Asc':
+                $tasksNietAf->orderBy('created_at', 'asc');
+                $tasksAf->orderBy('created_at', 'asc');
+                break;
+
+            case 'date_Desc':
+                $tasksNietAf->orderBy('created_at', 'desc');
+                $tasksAf->orderBy('created_at', 'desc');
+                break;
+
+            case 'deadline_Asc':
+                $tasksNietAf->orderBy('deadline', 'asc');
+                $tasksAf->orderBy('deadline', 'asc');
+                break;
+
+            case 'deadline_Desc':
+                $tasksNietAf->orderBy('deadline', 'desc');
+                $tasksAf->orderBy('deadline', 'desc');
+                break;
+
+            default:
+                $tasksNietAf->orderBy('prioriteit', 'desc');
+                $tasksAf->orderBy('prioriteit', 'desc');
+                break;
+        }
+
+        $tasksNietAf = $tasksNietAf->get();
+        $tasksAf = $tasksAf->get();
+
+        return view('tickets.tasks', [
+            'tasksNietAf' => $tasksNietAf,
+            'tasksAf' => $tasksAf
+        ]);
     }
     public function adminCreate()
     {
@@ -135,9 +189,6 @@ class TaskController extends Controller
     {
     }
     public function adminSearch()
-    {
-    }
-    public function adminSortByPriority()
     {
     }
     public function adminSortByUser()

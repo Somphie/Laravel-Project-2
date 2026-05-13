@@ -17,7 +17,11 @@
                 <option value="deadline_Desc" {{ request('sort') == 'deadline_Desc' ? 'selected' : '' }}>Deadline DESCENDING
                 </option>
             </select>
-        </form> <!-- de logout knop zet deze in de header wanneer je die hebt -->
+        </form>
+        <form method="GET">
+            <input type="text" name="search" placeholder="Zoek naam..." value="{{ request('search') }}">
+        </form>
+        <!-- de logout knop zet deze in de header wanneer je die hebt -->
         <form action="{{ route('logout') }}" method="POST" style="display: inline;">
             @csrf
             <button type="submit"
@@ -39,8 +43,10 @@
                                     Prioriteit: {{ $task->prioriteit }}<br>
                                     Deadline: {{ $task->deadline ?? 'Geen deadline' }}<br>
                                     Aangemaakt: {{ $task->created_at }}
+                                    @if(auth()->user()->isAdmin)
+                                        <br><p><strong>Toegewezen aan:</strong> {{ $task->user->name }}</p>
+                                    @endif
                                 </a>
-
                             </li>
                         @endforeach
 
@@ -62,11 +68,13 @@
                                     Prioriteit: {{ $task->prioriteit }}<br>
                                     Deadline: {{ $task->deadline ?? 'Geen deadline' }}<br>
                                     Aangemaakt: {{ $task->created_at }}
+                                    @if(auth()->user()->isAdmin)
+                                        <br><p><strong>Toegewezen aan:</strong> {{ $task->user->name }}</p>
+                                    @endif
                                 </a>
 
                             </li>
                         @endforeach
-
                     </ul>
                 @else
                     <p>Geen voltooide taken.</p>
