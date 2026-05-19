@@ -2,23 +2,46 @@
 @section("content")
 
     <body class="bg-zinc-800">
-        <nav class="bg-zinc-600 w-full h-15 "></nav>
-
-        <form method="GET">
-            <select name="sort" id="sort" onchange="this.form.submit()">
-                <option value="">Sort by</option>
-                <option value="date_Asc" {{ request('sort') == 'date_Asc' ? 'selected' : '' }}>Date ASCENDING</option>
-                <option value="date_Desc" {{ request('sort') == 'date_Desc' ? 'selected' : '' }}>Date DESCENDING</option>
-                <option value="prioriteit_Asc" {{ request('sort') == 'prioriteit_Asc' ? 'selected' : '' }}>Prioriteit
-                    ASCENDING</option>
-                <option value="prioriteit_Desc" {{ request('sort') == 'prioriteit_Desc' ? 'selected' : '' }}>Prioriteit
-                    DESCENDING</option>
-                <option value="deadline_Asc" {{ request('sort') == 'deadline_Asc' ? 'selected' : '' }}>Deadline ASCENDING
-                </option>
-                <option value="deadline_Desc" {{ request('sort') == 'deadline_Desc' ? 'selected' : '' }}>Deadline DESCENDING
-                </option>
-            </select>
+        <nav class="bg-zinc-600 w-full h-15 ">
+          
+        <form action="{{ route('logout') }}" method="POST" style="display: inline;">
+            @csrf
+            <button type="submit"
+                style="background: none; border: none; color: blue; text-decoration: underline; cursor: pointer; padding: 0;">
+                Uitloggen
+            </button>
         </form>
+        </nav>
+
+        @if(auth()->user()->isAdmin)
+            <form method="GET">
+                <select name="sort" onchange="this.form.submit()">
+                    <option value="">Sort by</option>
+                    <option value="date_Asc" {{ request('sort') == 'date_Asc' ? 'selected' : '' }}>Date ASCENDING</option>
+                    <option value="date_Desc" {{ request('sort') == 'date_Desc' ? 'selected' : '' }}>Date DESCENDING</option>
+                    <option value="prioriteit_Asc" {{ request('sort') == 'prioriteit_Asc' ? 'selected' : '' }}>Prioriteit
+                        ASCENDING</option>
+                    <option value="prioriteit_Desc" {{ request('sort') == 'prioriteit_Desc' ? 'selected' : '' }}>Prioriteit
+                        DESCENDING</option>
+                    <option value="deadline_Asc" {{ request('sort') == 'deadline_Asc' ? 'selected' : '' }}>Deadline ASCENDING
+                    </option>
+                    <option value="deadline_Desc" {{ request('sort') == 'deadline_Desc' ? 'selected' : '' }}>Deadline DESCENDING
+                    </option>
+                </select>
+
+                <input type="text" name="search" placeholder="Zoek taak..." value="{{ request('search') }}">
+                
+                <select name="user" onchange="this.form.submit()">
+                    <option value="">Gebruiker...</option>
+                    @foreach($users as $user)
+                        <option value="{{ $user->id }}" {{ request('user') == $user->id ? 'selected' : '' }}>
+                            {{ $user->name }}
+                        </option>
+                    @endforeach
+                </select>
+            </form>
+        @endif
+        
         <div class=" flex flex-row justify-evenly h-155 "> <!-- maak deze zodat beide lijsten naast elkaar staan -->
             <div class="flex flex-col ">
                 <div class="flex items-center bg-zinc-500 h-19/20 w-22/20 rounded-t-lg flex-col">
@@ -78,6 +101,10 @@
                                             Deadline: {{ $task->deadline ?? 'Geen deadline' }}<br>
                                             Aangemaakt: {{ $task->created_at }}
                                     </a>
+                                    @if(auth()->user()->isAdmin)
+                                        <br>
+                                        <p><strong>Toegewezen aan:</strong> {{ $task->user->name }}</p>
+                                    @endif
                                     <div class="w-15 h-15 bg-blue-900 mt-6 rounded-lg shadow-lg ml-2  "></div>
                                 </div>
                             </li>

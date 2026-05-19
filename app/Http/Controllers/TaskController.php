@@ -74,6 +74,10 @@ class TaskController extends Controller
     }
     public function store(Request $request)
     {
+        if (Auth::user()->isAdmin) {
+            return $this->adminStore($request);
+        }
+
         $validated = $request->validate([
             'naam' => 'required|string|max:255',
             'content' => 'nullable|string',
@@ -126,13 +130,33 @@ class TaskController extends Controller
     public function adminIndex(Request $request)
     {
         $sort = $request->query('sort');
+        $search = $request->query('search');
+        $userFilter = $request->query('user');
 
         $tasksNietAf = Task::query()
             ->with('user')
-            ->where('status', 0);
+            ->where('status', 0)
+            ->when($search, function ($q) use ($search) {
+                $q->where(function ($query) use ($search) {
+                    $query->where('naam', 'like', "%{$search}%")
+                        ->orWhere('content', 'like', "%{$search}%");
+                });
+            })
+            ->when($userFilter, function ($q) use ($userFilter) {
+                $q->where('user_id', $userFilter);
+            });
         $tasksAf = Task::query()
             ->with('user')
-            ->where('status', 1);
+            ->where('status', 1)
+            ->when($search, function ($q) use ($search) {
+                $q->where(function ($query) use ($search) {
+                    $query->where('naam', 'like', "%{$search}%")
+                        ->orWhere('content', 'like', "%{$search}%");
+                });
+            })
+            ->when($userFilter, function ($q) use ($userFilter) {
+                $q->where('user_id', $userFilter);
+            });
 
         switch ($sort) {
             case 'prioriteit_Asc':
@@ -179,8 +203,22 @@ class TaskController extends Controller
             'tasksAf' => $tasksAf
         ]);
     }
-    public function adminCreate()
+    public function adminStore(Request $request)
     {
+        $validated = $request->validate([
+            'naam' => 'required|string|max:255',
+            'content' => 'nullable|string',
+            'prioriteit' => 'required|integer|min:0|max:2',
+            'deadline' => 'nullable|date',
+            'user' => 'required|exists:users,id',
+        ]);
+
+        $validated['user_id'] = $validated['user'];
+        $validated['status'] = 0;
+
+        Task::create($validated);
+
+        return redirect()->back();
     }
     public function adminUpdate()
     {
