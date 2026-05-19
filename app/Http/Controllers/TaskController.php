@@ -22,6 +22,11 @@ class TaskController extends Controller
             ->where('user_id', auth()->id())
             ->where('status', 1);
 
+        if ($request->search) {
+            $tasksNietAf->where('naam', 'like', "%{$request->search}%");
+            $tasksAf->where('naam', 'like', "%{$request->search}%");
+        }
+
         switch ($sort) {
             case 'prioriteit_Asc':
                 $tasksNietAf->orderBy('prioriteit', 'asc');
@@ -74,6 +79,10 @@ class TaskController extends Controller
     }
     public function store(Request $request)
     {
+        if (Auth::user()->isAdmin) {
+            return $this->adminStore($request);
+        }
+
         $validated = $request->validate([
             'naam' => 'required|string|max:255',
             'content' => 'nullable|string',
@@ -86,7 +95,7 @@ class TaskController extends Controller
 
         Task::create($validated);
 
-        return redirect()->back();
+        return redirect()->route('tickets.tasks');
     }
     public function edit($id)
     {
@@ -97,7 +106,6 @@ class TaskController extends Controller
     public function update(Request $request, $id)
     {
         $task = Task::findOrFail($id);
-        // dd($task);
 
         $validated = $request->validate([
             'naam' => 'required|string|max:255',
@@ -106,19 +114,27 @@ class TaskController extends Controller
             'deadline' => 'nullable|date',
         ]);
 
-
-
-        // dd($validated);
-
         $task->update($validated);
-
         return redirect()->route('tickets.tasks');
     }
-    public function delete()
+
+    public function updateStatus(Request $request, $id)
     {
+        $task = Task::findOrFail($id);
+
+        $validated = $request->validate([
+            'status' => 'required|boolean',
+        ]);
+
+        $task->update($validated);
+        return redirect()->route('tickets.tasks');
     }
-    public function search()
+
+    public function delete($id)
     {
+        $task = Task::findOrFail($id);
+        $task->delete();
+        return redirect()->route('tickets.tasks');
     }
 
     //admin
@@ -126,13 +142,33 @@ class TaskController extends Controller
     public function adminIndex(Request $request)
     {
         $sort = $request->query('sort');
+        $search = $request->query('search');
+        $userFilter = $request->query('user');
 
         $tasksNietAf = Task::query()
             ->with('user')
-            ->where('status', 0);
+            ->where('status', 0)
+            ->when($search, function ($q) use ($search) {
+                $q->where(function ($query) use ($search) {
+                    $query->where('naam', 'like', "%{$search}%")
+                        ->orWhere('content', 'like', "%{$search}%");
+                });
+            })
+            ->when($userFilter, function ($q) use ($userFilter) {
+                $q->where('user_id', $userFilter);
+            });
         $tasksAf = Task::query()
             ->with('user')
-            ->where('status', 1);
+            ->where('status', 1)
+            ->when($search, function ($q) use ($search) {
+                $q->where(function ($query) use ($search) {
+                    $query->where('naam', 'like', "%{$search}%")
+                        ->orWhere('content', 'like', "%{$search}%");
+                });
+            })
+            ->when($userFilter, function ($q) use ($userFilter) {
+                $q->where('user_id', $userFilter);
+            });
 
         switch ($sort) {
             case 'prioriteit_Asc':
@@ -179,8 +215,22 @@ class TaskController extends Controller
             'tasksAf' => $tasksAf
         ]);
     }
-    public function adminCreate()
+    public function adminStore(Request $request)
     {
+        $validated = $request->validate([
+            'naam' => 'required|string|max:255',
+            'content' => 'nullable|string',
+            'prioriteit' => 'required|integer|min:0|max:2',
+            'deadline' => 'nullable|date',
+            'user' => 'required|exists:users,id',
+        ]);
+
+        $validated['user_id'] = $validated['user'];
+        $validated['status'] = 0;
+
+        Task::create($validated);
+
+        return redirect()->route('tickets.tasks');
     }
     public function adminUpdate()
     {

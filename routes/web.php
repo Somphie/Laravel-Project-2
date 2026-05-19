@@ -19,6 +19,8 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/tasks/{id}/edit', [TaskController::class, 'edit'])->name('tasks.edit');
     Route::put('/tasks/{id}', [TaskController::class, 'update'])->name('tasks.update');
+    Route::patch('/tasks/{id}/status', [TaskController::class, 'updateStatus'])->name('tasks.updateStatus');
+    Route::delete('/tasks/{id}', [TaskController::class, 'delete'])->name('tasks.delete');
 
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 });
