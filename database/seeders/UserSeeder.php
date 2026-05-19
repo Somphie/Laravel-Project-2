@@ -15,24 +15,31 @@ class UserSeeder extends Seeder
     {
         User::create([
             'id' => 1,
-            'name' => 'sam',
+            'name' => 'Sam',
             'email' => 'sam@test.nl',
             'password' => 'password',
             'isAdmin' => true,
         ]);
         User::create([
             'id' => 2,
-            'name' => 'sophie',
+            'name' => 'Sophie',
             'email' => 'sophie@test.nl',
             'password' => 'password',
             'isAdmin' => true,
         ]);
         User::create([
             'id' => 3,
-            'name' => 'bram',
+            'name' => 'Bram',
             'email' => 'bram@test.nl',
             'password' => 'password',
             'isAdmin' => true,
+        ]);
+        User::create([
+            'id' => 4,
+            'name' => 'Bas van Cleef',
+            'email' => 'gewoonbas@test.nl',
+            'password' => 'password',
+            'isAdmin' => false,
         ]);
     }
 }
