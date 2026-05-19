@@ -3,24 +3,34 @@
 
     <body>
         <h1 class="flex justify-center font-bold">Tasks</h1>
-        <form method="GET">
-            <select name="sort" id="sort" onchange="this.form.submit()">
-                <option value="">Sort by</option>
-                <option value="date_Asc" {{ request('sort') == 'date_Asc' ? 'selected' : '' }}>Date ASCENDING</option>
-                <option value="date_Desc" {{ request('sort') == 'date_Desc' ? 'selected' : '' }}>Date DESCENDING</option>
-                <option value="prioriteit_Asc" {{ request('sort') == 'prioriteit_Asc' ? 'selected' : '' }}>Prioriteit
-                    ASCENDING</option>
-                <option value="prioriteit_Desc" {{ request('sort') == 'prioriteit_Desc' ? 'selected' : '' }}>Prioriteit
-                    DESCENDING</option>
-                <option value="deadline_Asc" {{ request('sort') == 'deadline_Asc' ? 'selected' : '' }}>Deadline ASCENDING
-                </option>
-                <option value="deadline_Desc" {{ request('sort') == 'deadline_Desc' ? 'selected' : '' }}>Deadline DESCENDING
-                </option>
-            </select>
-        </form>
-        <form method="GET">
-            <input type="text" name="search" placeholder="Zoek naam..." value="{{ request('search') }}">
-        </form>
+        @if(auth()->user()->isAdmin)
+            <form method="GET">
+                <select name="sort" onchange="this.form.submit()">
+                    <option value="">Sort by</option>
+                    <option value="date_Asc" {{ request('sort') == 'date_Asc' ? 'selected' : '' }}>Date ASCENDING</option>
+                    <option value="date_Desc" {{ request('sort') == 'date_Desc' ? 'selected' : '' }}>Date DESCENDING</option>
+                    <option value="prioriteit_Asc" {{ request('sort') == 'prioriteit_Asc' ? 'selected' : '' }}>Prioriteit
+                        ASCENDING</option>
+                    <option value="prioriteit_Desc" {{ request('sort') == 'prioriteit_Desc' ? 'selected' : '' }}>Prioriteit
+                        DESCENDING</option>
+                    <option value="deadline_Asc" {{ request('sort') == 'deadline_Asc' ? 'selected' : '' }}>Deadline ASCENDING
+                    </option>
+                    <option value="deadline_Desc" {{ request('sort') == 'deadline_Desc' ? 'selected' : '' }}>Deadline DESCENDING
+                    </option>
+                </select>
+
+                <input type="text" name="search" placeholder="Zoek taak..." value="{{ request('search') }}">
+                
+                <select name="user" onchange="this.form.submit()">
+                    <option value="">Gebruiker...</option>
+                    @foreach($users as $user)
+                        <option value="{{ $user->id }}" {{ request('user') == $user->id ? 'selected' : '' }}>
+                            {{ $user->name }}
+                        </option>
+                    @endforeach
+                </select>
+            </form>
+        @endif
         <!-- de logout knop zet deze in de header wanneer je die hebt -->
         <form action="{{ route('logout') }}" method="POST" style="display: inline;">
             @csrf
@@ -44,7 +54,8 @@
                                     Deadline: {{ $task->deadline ?? 'Geen deadline' }}<br>
                                     Aangemaakt: {{ $task->created_at }}
                                     @if(auth()->user()->isAdmin)
-                                        <br><p><strong>Toegewezen aan:</strong> {{ $task->user->name }}</p>
+                                        <br>
+                                        <p><strong>Toegewezen aan:</strong> {{ $task->user->name }}</p>
                                     @endif
                                 </a>
                             </li>
@@ -69,7 +80,8 @@
                                     Deadline: {{ $task->deadline ?? 'Geen deadline' }}<br>
                                     Aangemaakt: {{ $task->created_at }}
                                     @if(auth()->user()->isAdmin)
-                                        <br><p><strong>Toegewezen aan:</strong> {{ $task->user->name }}</p>
+                                        <br>
+                                        <p><strong>Toegewezen aan:</strong> {{ $task->user->name }}</p>
                                     @endif
                                 </a>
 
