@@ -82,7 +82,6 @@
                                 </div>
                             </li>
                         @endforeach
-
                     </ul>
                 @else
                     <p>Geen voltooide taken.</p>
