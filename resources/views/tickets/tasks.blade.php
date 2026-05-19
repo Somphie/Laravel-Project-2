@@ -2,15 +2,16 @@
 @section("content")
 
     <body class="bg-zinc-800">
-        <nav class="bg-zinc-600 w-full h-15 ">
-          
-        <form action="{{ route('logout') }}" method="POST" style="display: inline;">
-            @csrf
-            <button type="submit"
-                style="background: none; border: none; color: blue; text-decoration: underline; cursor: pointer; padding: 0;">
-                Uitloggen
-            </button>
-        </form>
+        <nav class="bg-zinc-600 w-full h-15 text-white text-5xl flex items-center justify-center relative">
+            Taken
+
+            <form action="{{ route('logout') }}" method="POST" class="absolute right-5">
+                @csrf
+                <button type="submit"
+                    class="bg-none border-none text-blue-400 underline cursor-pointer p-0 text-base">
+                    Uitloggen
+                </button>
+            </form>
         </nav>
 
         @if(auth()->user()->isAdmin)
