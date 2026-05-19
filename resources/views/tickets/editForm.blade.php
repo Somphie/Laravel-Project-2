@@ -4,7 +4,7 @@
 
 
     <body class="bg-zinc-800 text-center">
-        <nav class="bg-zinc-600 w-full h-20 "></nav>
+        <nav class="bg-zinc-600 w-full h-20 text-white text-5xl">Edit</nav>
         <div class="w-full h-158 place-content-center">
             <form action="{{ route('tasks.update', $task->id) }}" method="POST"
                 class="bg-zinc-500 flex flex-row justify-evenly w-8/9 mx-auto h-7/8 rounded-lg text-xl">
