@@ -22,6 +22,11 @@ class TaskController extends Controller
             ->where('user_id', auth()->id())
             ->where('status', 1);
 
+        if ($request->search) {
+            $tasksNietAf->where('naam', 'like', "%{$request->search}%");
+            $tasksAf->where('naam', 'like', "%{$request->search}%");
+        }
+
         switch ($sort) {
             case 'prioriteit_Asc':
                 $tasksNietAf->orderBy('prioriteit', 'asc');
@@ -90,7 +95,7 @@ class TaskController extends Controller
 
         Task::create($validated);
 
-        return redirect()->back();
+        return redirect()->route('tickets.tasks');
     }
     public function edit($id)
     {
@@ -101,7 +106,6 @@ class TaskController extends Controller
     public function update(Request $request, $id)
     {
         $task = Task::findOrFail($id);
-        // dd($task);
 
         $validated = $request->validate([
             'naam' => 'required|string|max:255',
@@ -110,19 +114,27 @@ class TaskController extends Controller
             'deadline' => 'nullable|date',
         ]);
 
-
-
-        // dd($validated);
-
         $task->update($validated);
-
         return redirect()->route('tickets.tasks');
     }
-    public function delete()
+
+    public function updateStatus(Request $request, $id)
     {
+        $task = Task::findOrFail($id);
+
+        $validated = $request->validate([
+            'status' => 'required|boolean',
+        ]);
+
+        $task->update($validated);
+        return redirect()->route('tickets.tasks');
     }
-    public function search()
+
+    public function delete($id)
     {
+        $task = Task::findOrFail($id);
+        $task->delete();
+        return redirect()->route('tickets.tasks');
     }
 
     //admin
@@ -218,7 +230,7 @@ class TaskController extends Controller
 
         Task::create($validated);
 
-        return redirect()->back();
+        return redirect()->route('tickets.tasks');
     }
     public function adminUpdate()
     {

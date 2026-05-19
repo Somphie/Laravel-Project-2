@@ -27,8 +27,8 @@
                         <option value="2">high</option>
                     </select>
 
-                    <label class="text-2xl text-white">Gebruiker</label>
                     @if(auth()->user()->isAdmin)
+                        <label class="text-2xl text-white">Gebruiker</label>
                         <select class="bg-zinc-400 w-140 h-25 rounded-lg text-white shadow-lg" name="user">
                             <option value="">Gebruiker...</option>
                             @foreach($users as $user)
