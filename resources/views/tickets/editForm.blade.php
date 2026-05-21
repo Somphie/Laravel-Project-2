@@ -44,7 +44,7 @@
                 class="bg-zinc-500 flex flex-row justify-evenly w-8/9 mx-auto rounded-lg text-xl -mt-20 pointer-events-auto">
                 @csrf
                 @method('DELETE')
-                <div class="flex flex-col">
+                <div class="flex justify-end w-8/9 mr-3">
                     <button class="bg-red-950 w-140 h-15 rounded-lg text-white shadow-lg text-2xl">
                         Verwijderen
                     </button>
