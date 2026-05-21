@@ -72,6 +72,7 @@
                                             @endif
                                             Aangemaakt: {{ $task->created_at }}
                                         </a>
+                                        <div class="flex items-end w-3/5 flex-col mr-1">
                                     @if(auth()->user()->isAdmin)
                                         <br>
                                         <p><strong>Toegewezen aan:</strong> {{ $task->user->name }}</p>
@@ -79,17 +80,18 @@
                                     
                                         @switch($task->prioriteit)
                                             @case(0)
-                                                <div class="w-15 h-15 bg-green-500 mt-6 rounded-lg shadow-lg ml-2"></div>
+                                                <div class="w-15 h-15 bg-green-500 my-3 rounded-lg shadow-lg mr-3"></div>
                                                 @break
                                             @case(1)
-                                                <div class="w-15 h-15 bg-amber-300 mt-6 rounded-lg shadow-lg ml-2"></div>
+                                                <div class="w-15 h-15 bg-amber-300 my-3 rounded-lg shadow-lg mr-3"></div>
                                                 @break
                                             @case(2)
-                                                <div class="w-15 h-15 bg-red-700 mt-6 rounded-lg shadow-lg ml-2"></div>
+                                                <div class="w-15 h-15 bg-red-700 my-3 rounded-lg shadow-lg mr-3"></div>
                                                 @break
                                             @default
-                                                <div class="w-15 h-15 bg-blue-900 mt-6 rounded-lg shadow-lg ml-2"></div>
+                                                <div class="w-15 h-15 bg-blue-900 my-3 rounded-lg shadow-lg mr-3"></div>
                                         @endswitch
+                                        </div>
                                     </div>
                                 </li>
                             @endforeach
@@ -132,11 +134,13 @@
                                         @endif
                                         Aangemaakt: {{ $task->created_at }}
                                     </a>
+                                    <div class="flex items-end w-3/5 flex-col mr-1">
                                     @if(auth()->user()->isAdmin)
                                         <br>
                                         <p><strong>Toegewezen aan:</strong> {{ $task->user->name }}</p>
                                     @endif
-                                    <div class="w-15 h-15 bg-blue-900 mt-6 rounded-lg shadow-lg ml-2"></div>
+                                    <div class="w-15 h-15 bg-blue-900 my-3 rounded-lg shadow-lg mr-3"></div>
+                                    </div>
                                 </div>
                             </li>
                         @endforeach
