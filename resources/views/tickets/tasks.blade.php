@@ -12,26 +12,26 @@
                 </button>
             </form>
         </nav>
-       
-            <form method="GET" class="flex justify-center my-2  ">
-                <select name="sort" onchange="this.form.submit()" class="bg-zinc-300 w-4/24 text-center">
-                    <option value="">Sort by</option>
-                    <option value="date_Asc" {{ request('sort') == 'date_Asc' ? 'selected' : '' }}>Date ASCENDING</option>
-                    <option value="date_Desc" {{ request('sort') == 'date_Desc' ? 'selected' : '' }}>Date DESCENDING</option>
-                    <option value="prioriteit_Asc" {{ request('sort') == 'prioriteit_Asc' ? 'selected' : '' }}>Prioriteit
-                        ASCENDING</option>
-                    <option value="prioriteit_Desc" {{ request('sort') == 'prioriteit_Desc' ? 'selected' : '' }}>Prioriteit
-                        DESCENDING</option>
-                    <option value="deadline_Asc" {{ request('sort') == 'deadline_Asc' ? 'selected' : '' }}>Deadline ASCENDING
-                    </option>
-                    <option value="deadline_Desc" {{ request('sort') == 'deadline_Desc' ? 'selected' : '' }}>Deadline DESCENDING
-                    </option>
-                </select>
 
-                <input type="text" name="search" placeholder="Zoek taak..." value="{{ request('search') }}" class="bg-zinc-300 mx-2 w-4/24 text-center">
+        <form method="GET" class="flex justify-center my-2  ">
+            <select name="sort" onchange="this.form.submit()" class="bg-zinc-300 w-4/24 text-center">
+                <option value="">Sort by</option>
+                <option value="date_Asc" {{ request('sort') == 'date_Asc' ? 'selected' : '' }}>Date ASCENDING</option>
+                <option value="date_Desc" {{ request('sort') == 'date_Desc' ? 'selected' : '' }}>Date DESCENDING</option>
+                <option value="prioriteit_Asc" {{ request('sort') == 'prioriteit_Asc' ? 'selected' : '' }}>Prioriteit
+                    ASCENDING</option>
+                <option value="prioriteit_Desc" {{ request('sort') == 'prioriteit_Desc' ? 'selected' : '' }}>Prioriteit
+                    DESCENDING</option>
+                <option value="deadline_Asc" {{ request('sort') == 'deadline_Asc' ? 'selected' : '' }}>Deadline ASCENDING
+                </option>
+                <option value="deadline_Desc" {{ request('sort') == 'deadline_Desc' ? 'selected' : '' }}>Deadline DESCENDING
+                </option>
+            </select>
+
+            <input type="text" name="search" placeholder="Zoek taak..." value="{{ request('search') }}" class="bg-zinc-300 mx-2 w-4/24 text-center">
 
                 
-                @if(auth()->user()->isAdmin)
+            @if(auth()->user()->isAdmin)
                 <select name="user" onchange="this.form.submit()" class="bg-zinc-300 w-4/24 text-center">
                     <option value="">Gebruiker...</option>
                     @foreach($users as $user)
@@ -40,7 +40,7 @@
                         </option>
                     @endforeach
                 </select>
-                @endif
+            @endif
         </form>
 
         <div class="flex flex-row justify-evenly h-155">
