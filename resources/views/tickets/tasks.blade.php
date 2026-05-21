@@ -12,8 +12,6 @@
                 </button>
             </form>
         </nav>
-
-        @if(auth()->user()->isAdmin)
        
             <form method="GET" class="flex justify-center my-2  ">
                 <select name="sort" onchange="this.form.submit()" class="bg-zinc-300 w-4/24 text-center">
@@ -32,6 +30,8 @@
 
                 <input type="text" name="search" placeholder="Zoek taak..." value="{{ request('search') }}" class="bg-zinc-300 mx-2 w-4/24 text-center">
 
+                
+                @if(auth()->user()->isAdmin)
                 <select name="user" onchange="this.form.submit()" class="bg-zinc-300 w-4/24 text-center">
                     <option value="">Gebruiker...</option>
                     @foreach($users as $user)
@@ -40,7 +40,7 @@
                         </option>
                     @endforeach
                 </select>
-            @endif
+                @endif
         </form>
 
         <div class="flex flex-row justify-evenly h-155">
