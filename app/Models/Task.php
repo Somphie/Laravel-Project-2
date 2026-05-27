@@ -9,6 +9,7 @@ class Task extends Model
 {
     protected $fillable = [
         'user_id',
+        'group_id',
         'naam',
         'content',
         'status',
