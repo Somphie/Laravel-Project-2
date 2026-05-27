@@ -9,6 +9,7 @@ class Task extends Model
 {
     protected $fillable = [
         'user_id',
+        'group_id',
         'naam',
         'content',
         'status',
@@ -16,7 +17,7 @@ class Task extends Model
         'deadline'
     ];
 
-    public function user(): BelongsTo
+    public function user()
     {
         return $this->belongsTo(User::class);
     }

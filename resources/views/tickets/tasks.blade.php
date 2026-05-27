@@ -13,25 +13,25 @@
             </form>
         </nav>
 
-        @if(auth()->user()->isAdmin)
-       
-            <form method="GET" class="flex justify-center my-2  ">
-                <select name="sort" onchange="this.form.submit()" class="bg-zinc-300 w-4/24 text-center">
-                    <option value="">Sort by</option>
-                    <option value="date_Asc" {{ request('sort') == 'date_Asc' ? 'selected' : '' }}>Date ASCENDING</option>
-                    <option value="date_Desc" {{ request('sort') == 'date_Desc' ? 'selected' : '' }}>Date DESCENDING</option>
-                    <option value="prioriteit_Asc" {{ request('sort') == 'prioriteit_Asc' ? 'selected' : '' }}>Prioriteit
-                        ASCENDING</option>
-                    <option value="prioriteit_Desc" {{ request('sort') == 'prioriteit_Desc' ? 'selected' : '' }}>Prioriteit
-                        DESCENDING</option>
-                    <option value="deadline_Asc" {{ request('sort') == 'deadline_Asc' ? 'selected' : '' }}>Deadline ASCENDING
-                    </option>
-                    <option value="deadline_Desc" {{ request('sort') == 'deadline_Desc' ? 'selected' : '' }}>Deadline DESCENDING
-                    </option>
-                </select>
+        <form method="GET" class="flex justify-center my-2  ">
+            <select name="sort" onchange="this.form.submit()" class="bg-zinc-300 w-4/24 text-center">
+                <option value="">Sort by</option>
+                <option value="date_Asc" {{ request('sort') == 'date_Asc' ? 'selected' : '' }}>Date ASCENDING</option>
+                <option value="date_Desc" {{ request('sort') == 'date_Desc' ? 'selected' : '' }}>Date DESCENDING</option>
+                <option value="prioriteit_Asc" {{ request('sort') == 'prioriteit_Asc' ? 'selected' : '' }}>Prioriteit
+                    ASCENDING</option>
+                <option value="prioriteit_Desc" {{ request('sort') == 'prioriteit_Desc' ? 'selected' : '' }}>Prioriteit
+                    DESCENDING</option>
+                <option value="deadline_Asc" {{ request('sort') == 'deadline_Asc' ? 'selected' : '' }}>Deadline ASCENDING
+                </option>
+                <option value="deadline_Desc" {{ request('sort') == 'deadline_Desc' ? 'selected' : '' }}>Deadline DESCENDING
+                </option>
+            </select>
 
-                <input type="text" name="search" placeholder="Zoek taak..." value="{{ request('search') }}" class="bg-zinc-300 mx-2 w-4/24 text-center">
+            <input type="text" name="search" placeholder="Zoek taak..." value="{{ request('search') }}" class="bg-zinc-300 mx-2 w-4/24 text-center">
 
+                
+            @if(auth()->user()->isAdmin)
                 <select name="user" onchange="this.form.submit()" class="bg-zinc-300 w-4/24 text-center">
                     <option value="">Gebruiker...</option>
                     @foreach($users as $user)
@@ -72,6 +72,7 @@
                                             @endif
                                             Aangemaakt: {{ $task->created_at }}
                                         </a>
+                                        <div class="flex items-end w-3/5 flex-col mr-1">
                                     @if(auth()->user()->isAdmin)
                                         <br>
                                         <p><strong>Toegewezen aan:</strong> {{ $task->user->name }}</p>
@@ -79,17 +80,18 @@
                                     
                                         @switch($task->prioriteit)
                                             @case(0)
-                                                <div class="w-15 h-15 bg-green-500 mt-6 rounded-lg shadow-lg ml-2"></div>
+                                                <div class="w-15 h-15 bg-green-500 my-3 rounded-lg shadow-lg mr-3"></div>
                                                 @break
                                             @case(1)
-                                                <div class="w-15 h-15 bg-amber-300 mt-6 rounded-lg shadow-lg ml-2"></div>
+                                                <div class="w-15 h-15 bg-amber-300 my-3 rounded-lg shadow-lg mr-3"></div>
                                                 @break
                                             @case(2)
-                                                <div class="w-15 h-15 bg-red-700 mt-6 rounded-lg shadow-lg ml-2"></div>
+                                                <div class="w-15 h-15 bg-red-700 my-3 rounded-lg shadow-lg mr-3"></div>
                                                 @break
                                             @default
-                                                <div class="w-15 h-15 bg-blue-900 mt-6 rounded-lg shadow-lg ml-2"></div>
+                                                <div class="w-15 h-15 bg-blue-900 my-3 rounded-lg shadow-lg mr-3"></div>
                                         @endswitch
+                                        </div>
                                     </div>
                                 </li>
                             @endforeach
@@ -132,24 +134,13 @@
                                         @endif
                                         Aangemaakt: {{ $task->created_at }}
                                     </a>
+                                    <div class="flex items-end w-3/5 flex-col mr-1">
                                     @if(auth()->user()->isAdmin)
                                         <br>
                                         <p><strong>Toegewezen aan:</strong> {{ $task->user->name }}</p>
                                     @endif
-                                    
-                                    @switch($task->prioriteit)
-                                        @case(0)
-                                            <div class="w-15 h-15 bg-green-500 mt-6 rounded-lg shadow-lg ml-2"></div>
-                                            @break
-                                        @case(1)
-                                            <div class="w-15 h-15 bg-amber-300 mt-6 rounded-lg shadow-lg ml-2"></div>
-                                            @break
-                                        @case(2)
-                                            <div class="w-15 h-15 bg-red-700 mt-6 rounded-lg shadow-lg ml-2"></div>
-                                            @break
-                                        @default
-                                            <div class="w-15 h-15 bg-blue-900 mt-6 rounded-lg shadow-lg ml-2"></div>
-                                    @endswitch
+                                    <div class="w-15 h-15 bg-blue-900 my-3 rounded-lg shadow-lg mr-3"></div>
+                                    </div>
                                 </div>
                             </li>
                         @endforeach

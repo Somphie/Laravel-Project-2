@@ -232,17 +232,4 @@ class TaskController extends Controller
 
         return redirect()->route('tickets.tasks');
     }
-    public function adminUpdate()
-    {
-    }
-    public function adminDelete()
-    {
-    }
-    public function adminSearch()
-    {
-    }
-    public function adminSortByUser()
-    {
-    }
-
 }
