@@ -87,10 +87,11 @@
                                             Aangemaakt: {{ $task->created_at }}
                                         </a>
                                         <div class="flex items-end w-3/5 flex-col mr-1">
-                                    @if(auth()->user()->isAdmin)
-                                        <br>
-                                        <p><strong>Toegewezen aan:</strong> {{ $task->user->name }}</p>
-                                    @endif
+                                        @if($task->user)
+                                            <br>
+                                            <strong>Toegewezen aan:</strong>
+                                            {{ $task->user->name }}
+                                        @endif
                                     
                                         @switch($task->prioriteit)
                                             @case(0)
@@ -149,9 +150,10 @@
                                         Aangemaakt: {{ $task->created_at }}
                                     </a>
                                     <div class="flex items-end w-3/5 flex-col mr-1">
-                                    @if(auth()->user()->isAdmin)
+                                    @if($task->user)
                                         <br>
-                                        <p><strong>Toegewezen aan:</strong> {{ $task->user->name }}</p>
+                                        <strong>Toegewezen aan:</strong>
+                                        {{ optional($task->user)->name }}
                                     @endif
                                     <div class="w-15 h-15 bg-blue-900 my-3 rounded-lg shadow-lg mr-3"></div>
                                     </div>

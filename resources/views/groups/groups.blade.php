@@ -14,8 +14,9 @@
         </nav>
 
     <h1 class="text-white">helo word</h1>
+    @if(auth()->user()->isAdmin)
     <a href="{{ route('groups.create') }}" class="text-white">Create Group</a>
-
+    @endif
     <!--de br weghalen voor als je styling wilt doen-->
     <br>
 
@@ -31,7 +32,7 @@
                     <h1 class="text-xl">{{ $group->name }}</h1>
                     <p>{{ $group->description }}</p>
                     <p>{{ $group->deadline }}</p>
-                    <p>Leden: {{ $group->users_count }}</p>
+                    <p>Aantal leden: {{ $group->users_count }}</p>
                      @if(auth()->user()->isAdmin)
                     <a href="{{ route('groups.edit', $group->id) }}" class="text-blue-500">Edit</a>
                     @endif

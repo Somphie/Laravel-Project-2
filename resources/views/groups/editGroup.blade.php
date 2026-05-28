@@ -19,6 +19,23 @@
                         value="{{ $group->description }}">
                 </div>
 
+                <details class="flex flex-col bg-zinc-400 rounded-lg h-25 ">
+
+              <summary class="mt-8">Collabarateurs</summary>
+              <div class="flex flex-col h-50 bg-zinc-400 mt-5 ">
+                @if($users)
+                  @foreach($users as $user)
+                    <div class="flex flex-row  ml-10">
+                      <input type="checkbox" class=""name="users[]" value="{{ $user->id }}">
+                      <span class="">{{ $user->name }}</span>
+                    </div>
+                  @endforeach
+                @else
+                  <p class="text-white">No users found.</p>
+                @endif
+              </div>
+            </details>
+
                 <div class="flex flex-col">
                     <label class="text-2xl text-white">Deadline</label>
                     <input class="bg-zinc-400 w-140 h-25 rounded-lg text-white shadow-lg" name="deadline" type="date"
