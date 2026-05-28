@@ -16,13 +16,13 @@
           <label class="text-2xl text-white">Beschrijving</label>
           <input class="bg-zinc-400 w-140 h-90 rounded-lg text-white shadow-lg " name="content" type="text">
         </div>
-        <div class="flex flex-col ">
+        <div name="dibert" class="flex flex-col mt-8 ">
 
-          <div class="absolute   w-3/8 h-2/8">
+          <div class="absolute overflow-y-scroll  w-3/8 h-3/9">
           
-          <details class="flex flex-col bg-zinc-400 rounded-lg ">
-            <summary>Collabarateurs</summary>
-              <div class="flex flex-col overflow-auto">
+          <details class="flex flex-col bg-zinc-400 rounded-lg h-25 ">
+            <summary class="mt-8">Collabarateurs</summary>
+              <div class="flex flex-col h-50 bg-zinc-400 mt-5 ">
 
               <div class="flex flex-row  ml-10">
               <input type="checkbox" class="">
@@ -66,12 +66,12 @@
 
 
 
-          <div class="h-3/4 justify-end mb-7 flex flex-col">
+          <div class="h-4/4 justify-end mb-7 flex flex-col">
 
           <label class="text-2xl text-white ">Deadline</label>
           <input class="bg-zinc-400 w-140 h-25 rounded-lg text-white shadow-lg" name="deadline" type="Date">
 
-            <button class="bg-blue-900 w-140 h-25 rounded-lg text-white shadow-lg text-2xl" type="submit">Taak
+            <button class="bg-blue-900 w-140 h-25 rounded-lg text-white shadow-lg text-2xl mt-5" type="submit">Taak
               opslaan
             </button>
           </div>
