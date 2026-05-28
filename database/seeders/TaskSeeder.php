@@ -14,7 +14,7 @@ class TaskSeeder extends Seeder
     public function run(): void
     {
         Task::create([
-            'user_id' => 1,
+            'group_id' => 1,
             'naam' => 'Task 1',
             'content' => 'Content for Task 1',
             'status' => 0,
@@ -22,7 +22,7 @@ class TaskSeeder extends Seeder
             'deadline' => now()->addDays(7),
         ]);
         Task::create([
-            'user_id' => 1,
+            'group_id' => 1,
             'naam' => 'Task 2',
             'content' => 'Content for Task 2',
             'status' => 1,
@@ -30,7 +30,7 @@ class TaskSeeder extends Seeder
             'deadline' => now()->addDays(7),
         ]);
         Task::create([
-            'user_id' => 4,
+            'group_id' => 3,
             'naam' => 'Task 3',
             'content' => 'Content for Task 3',
             'status' => 0,
@@ -38,7 +38,7 @@ class TaskSeeder extends Seeder
             'deadline' => now()->addDays(7),
         ]);
         Task::create([
-            'user_id' => 2,
+            'group_id' => 2,
             'naam' => 'Task 4',
             'content' => 'Content for Task 4',
             'status' => 0,

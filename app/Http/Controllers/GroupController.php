@@ -4,12 +4,16 @@ namespace App\Http\Controllers;
 
 use App\Models\Group;
 use Illuminate\Http\Request;
+use App\Models\User;
 
 class GroupController extends Controller
 {
     public function index()
     {
-        return view('groups.index');
+        $groups = Group::all();
+        $groups = Group::withCount('users')->get();
+        return view('groups.groups', compact('groups'));
+
     }
 
     public function create()
@@ -20,19 +24,20 @@ class GroupController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'description' => 'string|max:255',
-            'deadline' => 'date'
+            'naam' => 'required|string|max:255',
+            'content' => 'nullable|string',
         ]);
 
         Group::create($validated);
+
         return redirect()->route('groups.index');
     }
 
     public function edit($id)
     {
         $group = Group::findOrFail($id);
-        return view('groups.edit', compact('group'));
+        return view('groups.editGroup', compact('group'));
+
     }
 
     public function update(Request $request, $id)
@@ -45,7 +50,7 @@ class GroupController extends Controller
 
         $group = Group::findOrFail($id);
         $group->update($validated);
-        return redirect()->route('groups.index');
+        return redirect()->route('groups.groups');
     }
 
     public function delete($id)

@@ -2,15 +2,29 @@
 @section("content")
 
     <body class="bg-zinc-800">
-        <nav class="bg-zinc-600 w-full h-15 ">
+        <nav class="bg-zinc-600 w-full h-15 flex items-center relative px-4">
 
-            <form action="{{ route('logout') }}" method="POST" style="display: inline;">
-                @csrf
-                <button type="submit"
-                    style="background: none; border: none; color: blue; text-decoration: underline; cursor: pointer; padding: 0;">
-                    Uitloggen
-                </button>
-            </form>
+            <div class="absolute left-1/2 transform -translate-x-1/2 text-white font-bold">
+                @if(request()->route('group'))
+                   <h1 class="text-5xl">{{ request()->route('group')->name }}</h1>
+                @else
+                    <h1>Geen groep geselecteerd</h1>
+                @endif
+            </div>
+
+            <div class="flex items-center">
+                <a href="{{ route('groups.groups') }}"class="text-white underline hover:text-gray-300">Terug</a>
+            </div>
+
+            <div class="ml-auto">
+                <form action="{{ route('logout') }}" method="POST">
+                    @csrf
+                    <button type="submit"
+                        style="background: none; border: none; color: blue; text-decoration: underline; cursor: pointer; padding: 0;">Uitloggen
+                    </button>
+                </form>
+            </div>
+
         </nav>
 
         <form method="GET" class="flex justify-center my-2  ">
@@ -102,7 +116,7 @@
                     @endif
                 </div>
                 <a class=" bg-blue-900 w-11/10 rounded-b-lg text-white flex justify-center"
-                    href="{{ route('tickets.form') }}">
+                    href="{{ route('tickets.form', $group->id) }}">
                     <span class="">Nieuwe Taak</span>
                 </a>
             </div>

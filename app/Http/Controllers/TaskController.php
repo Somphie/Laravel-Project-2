@@ -1,13 +1,15 @@
 <?php
 
 namespace App\Http\Controllers;
+
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 use App\Models\Task;
+use App\Models\Group;
 
 class TaskController extends Controller
 {
-    public function index(Request $request)
+    public function index(Request $request, Group $group)
     {
         if (Auth::user()->isAdmin) {
             return $this->adminIndex($request);
@@ -16,10 +18,11 @@ class TaskController extends Controller
         $sort = $request->query('sort');
 
         $tasksNietAf = Task::query()
-            ->where('user_id', auth()->id())
+            ->where('group_id', $group->id)
             ->where('status', 0);
+
         $tasksAf = Task::query()
-            ->where('user_id', auth()->id())
+            ->where('group_id', $group->id)
             ->where('status', 1);
 
         if ($request->search) {
@@ -64,19 +67,18 @@ class TaskController extends Controller
                 break;
         }
 
-        $tasksNietAf = $tasksNietAf->get();
-        $tasksAf = $tasksAf->get();
-
         return view('tickets.tasks', [
-            'tasksNietAf' => $tasksNietAf,
-            'tasksAf' => $tasksAf
+            'tasksNietAf' => $tasksNietAf->get(),
+            'tasksAf' => $tasksAf->get(),
+            'group' => $group
         ]);
     }
 
-    public function create()
+    public function create(Group $group)
     {
-        return view('tickets.form');
+        return view('tickets.form', compact('group'));
     }
+
     public function store(Request $request)
     {
         if (Auth::user()->isAdmin) {
@@ -88,6 +90,7 @@ class TaskController extends Controller
             'content' => 'nullable|string',
             'prioriteit' => 'required|integer|min:0|max:2',
             'deadline' => 'nullable|date',
+            'group_id' => 'required|exists:groups,id',
         ]);
 
         $validated['user_id'] = auth()->id();
@@ -95,8 +98,9 @@ class TaskController extends Controller
 
         Task::create($validated);
 
-        return redirect()->route('tickets.tasks');
+        return redirect()->route('tickets.tasks', $validated['group_id']);
     }
+
     public function edit($id)
     {
         $task = Task::findOrFail($id);
@@ -115,7 +119,8 @@ class TaskController extends Controller
         ]);
 
         $task->update($validated);
-        return redirect()->route('tickets.tasks');
+
+        return redirect()->route('tickets.tasks', $task->group_id);
     }
 
     public function updateStatus(Request $request, $id)
@@ -127,17 +132,21 @@ class TaskController extends Controller
         ]);
 
         $task->update($validated);
-        return redirect()->route('tickets.tasks');
+
+        return redirect()->route('tickets.tasks', $task->group_id);
     }
 
     public function delete($id)
     {
         $task = Task::findOrFail($id);
+
+        $groupId = $task->group_id;
         $task->delete();
-        return redirect()->route('tickets.tasks');
+
+        return redirect()->route('tickets.tasks', $groupId);
     }
 
-    //admin
+    // ADMIN
 
     public function adminIndex(Request $request)
     {
@@ -157,6 +166,7 @@ class TaskController extends Controller
             ->when($userFilter, function ($q) use ($userFilter) {
                 $q->where('user_id', $userFilter);
             });
+
         $tasksAf = Task::query()
             ->with('user')
             ->where('status', 1)
@@ -207,14 +217,12 @@ class TaskController extends Controller
                 break;
         }
 
-        $tasksNietAf = $tasksNietAf->get();
-        $tasksAf = $tasksAf->get();
-
         return view('tickets.tasks', [
-            'tasksNietAf' => $tasksNietAf,
-            'tasksAf' => $tasksAf
+            'tasksNietAf' => $tasksNietAf->get(),
+            'tasksAf' => $tasksAf->get()
         ]);
     }
+
     public function adminStore(Request $request)
     {
         $validated = $request->validate([
@@ -223,6 +231,7 @@ class TaskController extends Controller
             'prioriteit' => 'required|integer|min:0|max:2',
             'deadline' => 'nullable|date',
             'user' => 'required|exists:users,id',
+            'group_id' => 'required|exists:groups,id',
         ]);
 
         $validated['user_id'] = $validated['user'];
@@ -230,6 +239,6 @@ class TaskController extends Controller
 
         Task::create($validated);
 
-        return redirect()->route('tickets.tasks');
+        return redirect()->route('tickets.tasks', $validated['group_id']);
     }
 }

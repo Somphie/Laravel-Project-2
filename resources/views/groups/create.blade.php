@@ -6,7 +6,7 @@
   <body class="bg-zinc-800 text-center">
     <nav class="bg-zinc-600 w-full h-20 text-white text-5xl  ">create</nav>
     <div class="w-full h-158 place-content-center">
-      <form action="{{ route('tickets.store') }}" method="POST"
+      <form action="{{ route('groups.store') }}" method="POST"
         class="bg-zinc-500 flex flex-row justify-evenly w-8/9 mx-auto h-7/8 rounded-lg text-xl">
         @csrf
         <div id="leftForm" class="flex flex-col">
