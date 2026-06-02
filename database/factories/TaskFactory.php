@@ -16,8 +16,8 @@ class TaskFactory extends Factory
             'group_id' => \App\Models\Group::factory(),
             'naam' => fake()->sentence(),
             'content' => fake()->paragraph(),
-            'status' => fake()->randomNumberBetween(0, 2),
-            'prioriteit' => fake()->randomNumberBetween(0, 2),
+            'status' => fake()->NumberBetween(0, 2),
+            'prioriteit' => fake()->NumberBetween(0, 2),
             'deadline' => fake()->dateTimeBetween('now', '+1 year'),
         ];
     }
