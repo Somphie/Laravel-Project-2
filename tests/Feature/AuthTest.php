@@ -11,10 +11,7 @@ describe('login functies', function () {
     });
 
     it('moet in kunnen loggen met credentials', function () {
-        $user = User::factory()->create([
-            'email' => 'test@example.com',
-            'password' => bcrypt('password'),
-        ]);
+        $user = User::factory()->create([]);
 
         $this->post(route('login'), [
             'email' => $user->email,
@@ -25,10 +22,7 @@ describe('login functies', function () {
     });
 
     it('moet niet inloggen als je verkeerde credentials gebruikt', function () {
-        $user = User::factory()->create([
-            'email' => 'test@example.com',
-            'password' => bcrypt('password'),
-        ]);
+        $user = User::factory()->create([]);
 
         $this->post(route('login'), [
             'email' => $user->email,
