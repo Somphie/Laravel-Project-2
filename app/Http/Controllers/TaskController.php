@@ -2,120 +2,80 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 use App\Models\Task;
 use App\Models\Group;
+use App\Models\User;
 
 class TaskController extends Controller
 {
     public function index(Request $request, Group $group)
     {
-        // if (Auth::user()->isAdmin) {
-        //     return $this->adminIndex($request);
-        // }
+        $tasksNietAf = $this->buildTaskQuery($group, 0);
+        $tasksAf     = $this->buildTaskQuery($group, 1);
 
-        $sort = $request->query('sort');
-
-        $tasksNietAf = Task::query()
-            ->where('group_id', $group->id)
-            ->where('status', 0);
-
-        $tasksAf = Task::query()
-            ->where('group_id', $group->id)
-            ->where('status', 1);
-
-        if ($request->search) {
-            $tasksNietAf->where('naam', 'like', "%{$request->search}%");
-            $tasksAf->where('naam', 'like', "%{$request->search}%");
-        }
-
-        switch ($sort) {
-            case 'prioriteit_Asc':
-                $tasksNietAf->orderBy('prioriteit', 'asc');
-                $tasksAf->orderBy('prioriteit', 'asc');
-                break;
-
-            case 'prioriteit_Desc':
-                $tasksNietAf->orderBy('prioriteit', 'desc');
-                $tasksAf->orderBy('prioriteit', 'desc');
-                break;
-
-            case 'date_Asc':
-                $tasksNietAf->orderBy('created_at', 'asc');
-                $tasksAf->orderBy('created_at', 'asc');
-                break;
-
-            case 'date_Desc':
-                $tasksNietAf->orderBy('created_at', 'desc');
-                $tasksAf->orderBy('created_at', 'desc');
-                break;
-
-            case 'deadline_Asc':
-                $tasksNietAf->orderBy('deadline', 'asc');
-                $tasksAf->orderBy('deadline', 'asc');
-                break;
-
-            case 'deadline_Desc':
-                $tasksNietAf->orderBy('deadline', 'desc');
-                $tasksAf->orderBy('deadline', 'desc');
-                break;
-
-            default:
-                $tasksNietAf->orderBy('prioriteit', 'desc');
-                $tasksAf->orderBy('prioriteit', 'desc');
-                break;
-        }
+        $this->applyFilters($tasksNietAf, $request);
+        $this->applyFilters($tasksAf, $request);
 
         return view('tickets.tasks', [
             'tasksNietAf' => $tasksNietAf->get(),
-            'tasksAf' => $tasksAf->get(),
-            'group' => $group
+            'tasksAf'     => $tasksAf->get(),
+            'group'       => $group,
+            'users'       => User::all(),
         ]);
     }
 
     public function create(Group $group)
     {
-        return view('tickets.form', compact('group'));
+        return view('tickets.form', [
+            'group' => $group,
+            'users' => User::all(),
+        ]);
     }
 
     public function store(Request $request)
     {
+        $rules = [
+            'naam'      => 'required|string|max:255',
+            'content'   => 'nullable|string',
+            'prioriteit'=> 'required|integer|min:0|max:2',
+            'deadline'  => 'nullable|date',
+            'group_id'  => 'required|exists:groups,id',
+        ];
+
         if (Auth::user()->isAdmin) {
-            return $this->adminStore($request);
+            $rules['user'] = 'required|exists:users,id';
         }
 
-        $validated = $request->validate([
-            'naam' => 'required|string|max:255',
-            'content' => 'nullable|string',
-            'prioriteit' => 'required|integer|min:0|max:2',
-            'deadline' => 'nullable|date',
-            'group_id' => 'required|exists:groups,id',
+        $validated = $request->validate($rules);
+
+        Task::create([
+            'naam'      => $validated['naam'],
+            'content'   => $validated['content'] ?? null,
+            'prioriteit'=> $validated['prioriteit'],
+            'deadline'  => $validated['deadline'] ?? null,
+            'group_id'  => $validated['group_id'],
+            'user_id'   => Auth::user()->isAdmin ? $validated['user'] : auth()->id(),
+            'status'    => 0,
         ]);
-
-        $validated['user_id'] = auth()->id();
-        $validated['status'] = 0;
-
-        Task::create($validated);
 
         return redirect()->route('tickets.tasks', $validated['group_id']);
     }
 
-    public function edit($id)
+    public function edit(Task $task)
     {
-        $task = Task::findOrFail($id);
         return view('tickets.editForm', compact('task'));
     }
 
-    public function update(Request $request, $id)
+    public function update(Request $request, Task $task)
     {
-        $task = Task::findOrFail($id);
-
         $validated = $request->validate([
-            'naam' => 'required|string|max:255',
-            'content' => 'nullable|string',
-            'prioriteit' => 'required|integer|min:0|max:2',
-            'deadline' => 'nullable|date',
+            'naam'      => 'required|string|max:255',
+            'content'   => 'nullable|string',
+            'prioriteit'=> 'required|integer|min:0|max:2',
+            'deadline'  => 'nullable|date',
         ]);
 
         $task->update($validated);
@@ -123,122 +83,46 @@ class TaskController extends Controller
         return redirect()->route('tickets.tasks', $task->group_id);
     }
 
-    public function updateStatus(Request $request, $id)
+    public function updateStatus(Request $request, Task $task)
     {
-        $task = Task::findOrFail($id);
-
-        $validated = $request->validate([
-            'status' => 'required|boolean',
-        ]);
-
-        $task->update($validated);
+        $task->update($request->validate(['status' => 'required|boolean']));
 
         return redirect()->route('tickets.tasks', $task->group_id);
     }
 
-    public function delete($id)
+    public function delete(Task $task)
     {
-        $task = Task::findOrFail($id);
-
         $groupId = $task->group_id;
         $task->delete();
 
         return redirect()->route('tickets.tasks', $groupId);
     }
 
-    // ADMIN
-
-    // public function adminIndex(Request $request)
-    // {
-    //     $sort = $request->query('sort');
-    //     $search = $request->query('search');
-    //     $userFilter = $request->query('user');
-
-    //     $tasksNietAf = Task::query()
-    //         ->with('user')
-    //         ->where('status', 0)
-    //         ->when($search, function ($q) use ($search) {
-    //             $q->where(function ($query) use ($search) {
-    //                 $query->where('naam', 'like', "%{$search}%")
-    //                     ->orWhere('content', 'like', "%{$search}%");
-    //             });
-    //         })
-    //         ->when($userFilter, function ($q) use ($userFilter) {
-    //             $q->where('user_id', $userFilter);
-    //         });
-
-    //     $tasksAf = Task::query()
-    //         ->with('user')
-    //         ->where('status', 1)
-    //         ->when($search, function ($q) use ($search) {
-    //             $q->where(function ($query) use ($search) {
-    //                 $query->where('naam', 'like', "%{$search}%")
-    //                     ->orWhere('content', 'like', "%{$search}%");
-    //             });
-    //         })
-    //         ->when($userFilter, function ($q) use ($userFilter) {
-    //             $q->where('user_id', $userFilter);
-    //         });
-
-    //     switch ($sort) {
-    //         case 'prioriteit_Asc':
-    //             $tasksNietAf->orderBy('prioriteit', 'asc');
-    //             $tasksAf->orderBy('prioriteit', 'asc');
-    //             break;
-
-    //         case 'prioriteit_Desc':
-    //             $tasksNietAf->orderBy('prioriteit', 'desc');
-    //             $tasksAf->orderBy('prioriteit', 'desc');
-    //             break;
-
-    //         case 'date_Asc':
-    //             $tasksNietAf->orderBy('created_at', 'asc');
-    //             $tasksAf->orderBy('created_at', 'asc');
-    //             break;
-
-    //         case 'date_Desc':
-    //             $tasksNietAf->orderBy('created_at', 'desc');
-    //             $tasksAf->orderBy('created_at', 'desc');
-    //             break;
-
-    //         case 'deadline_Asc':
-    //             $tasksNietAf->orderBy('deadline', 'asc');
-    //             $tasksAf->orderBy('deadline', 'asc');
-    //             break;
-
-    //         case 'deadline_Desc':
-    //             $tasksNietAf->orderBy('deadline', 'desc');
-    //             $tasksAf->orderBy('deadline', 'desc');
-    //             break;
-
-    //         default:
-    //             $tasksNietAf->orderBy('prioriteit', 'desc');
-    //             $tasksAf->orderBy('prioriteit', 'desc');
-    //             break;
-    //     }
-
-    //     return view('tickets.tasks', [
-    //         'tasksNietAf' => $tasksNietAf->get(),
-    //         'tasksAf' => $tasksAf->get()
-    //     ]);
-    // }
-
-    public function adminStore(Request $request)
+    private function buildTaskQuery(Group $group, int $status): Builder
     {
-        $validated = $request->validate([
-            'naam' => 'required|string|max:255',
-            'content' => 'nullable|string',
-            'prioriteit' => 'required|integer|min:0|max:2',
-            'deadline' => 'nullable|date',
-            'user' => 'required|exists:users,id',
-            'group_id' => 'required|exists:groups,id',
-        ]);
+        return Task::query()
+            ->leftJoin('users', 'tasks.user_id', '=', 'users.id')
+            ->where('tasks.group_id', $group->id)
+            ->where('tasks.status', $status)
+            ->select('tasks.*', 'users.name as user_name');
+    }
 
-        $validated['user_id'] = $validated['user'];
-        $validated['status'] = 0;
+    private function applyFilters(Builder $query, Request $request): void
+    {
+        if ($request->filled('search')) {
+            $query->where('tasks.naam', 'like', "%{$request->search}%");
+        }
 
-        Task::create($validated);
+        $sortMap = [
+            'prioriteit_Asc'  => ['tasks.prioriteit', 'asc'],
+            'prioriteit_Desc' => ['tasks.prioriteit', 'desc'],
+            'date_Asc'        => ['tasks.created_at', 'asc'],
+            'date_Desc'       => ['tasks.created_at', 'desc'],
+            'deadline_Asc'    => ['tasks.deadline', 'asc'],
+            'deadline_Desc'   => ['tasks.deadline', 'desc'],
+        ];
 
-        return redirect()->route('tickets.tasks', $validated['group_id']);
+        [$column, $direction] = $sortMap[$request->query('sort')] ?? ['tasks.prioriteit', 'desc'];
+        $query->orderBy($column, $direction);
     }
 }

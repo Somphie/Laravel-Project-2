@@ -87,10 +87,10 @@
                                             Aangemaakt: {{ $task->created_at }}
                                         </a>
                                         <div class="flex items-end w-3/5 flex-col mr-1">
-                                        @if($task->user)
+                                        @if($task->user_name)
                                             <br>
                                             <strong>Toegewezen aan:</strong>
-                                            {{ $task->user->name }}
+                                            {{ $task->user_name }}
                                         @endif
                                     
                                         @switch($task->prioriteit)
@@ -150,10 +150,10 @@
                                         Aangemaakt: {{ $task->created_at }}
                                     </a>
                                     <div class="flex items-end w-3/5 flex-col mr-1">
-                                    @if($task->user)
+                                    @if($task->user_name)
                                         <br>
                                         <strong>Toegewezen aan:</strong>
-                                        {{ optional($task->user)->name }}
+                                        {{ $task->user_name }}
                                     @endif
                                     <div class="w-15 h-15 bg-blue-900 my-3 rounded-lg shadow-lg mr-3"></div>
                                     </div>

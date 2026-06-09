@@ -2,31 +2,22 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
-use Illuminate\Database\Seeder;
 use App\Models\Group;
+use App\Models\User;
+use Illuminate\Database\Seeder;
 
 class GroupSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-        Group::create([
-            'name' => 'Groep 1',
-            'description' => 'welkom in de groep',
-            'deadline' => now()->addDays(7),
-        ]);
-        Group::create([
-            'name' => 'Groep 2',
-            'description' => 'je bent NIET welkom in de grupe',
-            'deadline' => now()->addDays(7),
-        ]);
-        Group::create([
-            'name' => 'Groep 3',
-            'description' => 'je bent misschien welkom in de grouppe',
-            'deadline' => now()->addDays(7),
-        ]);
+        $groep1 = Group::create(['name' => 'Groep 1', 'description' => 'Welkom in de groep',                     'deadline' => now()->addDays(7)]);
+        $groep2 = Group::create(['name' => 'Groep 2', 'description' => 'Je bent NIET welkom in deze groep',      'deadline' => now()->addDays(7)]);
+        $groep3 = Group::create(['name' => 'Groep 3', 'description' => 'Je bent misschien welkom in deze groep', 'deadline' => now()->addDays(7)]);
+
+        $users = User::all();
+
+        $groep1->users()->attach($users->whereIn('name', ['Sam', 'Sophie'])->pluck('id'));
+        $groep2->users()->attach($users->whereIn('name', ['Sophie', 'Bram'])->pluck('id'));
+        $groep3->users()->attach($users->pluck('id'));
     }
 }
