@@ -3,63 +3,56 @@
 use App\Models\Group;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use App\Http\Controllers\GroupController;
+
 uses(RefreshDatabase::class);
 
-test('test of bij de groups page kan komen', function () {
-    $response = $this->get('/');
-
-    $response->assertStatus(302);
+test('de groepen-pagina vereist authenticatie', function () {
+    $this->get('/')->assertRedirect(route('login'));
 });
 
-test('test of bij de groups create page kan komen', function () {
-    $response = $this->get('/group/create');
-
-    $response->assertStatus(302);
+test('de aanmaakpagina voor groepen vereist authenticatie', function () {
+    $this->get(route('groups.create'))->assertRedirect(route('login'));
 });
 
-test('test of bij de groups edit page kan komen', function () {
-    $response = $this->get('/group/{id}/edit');
-
-    $response->assertStatus(302);
+test('de bewerkpagina voor groepen vereist authenticatie', function () {
+    $group = Group::factory()->create();
+    $this->get(route('groups.edit', $group))->assertRedirect(route('login'));
 });
 
-test('kijkt of je een group kan maken', function () {
-    $user = User::factory()->create([
-        'isAdmin' => true,
-    ]);
-
+test('een admin kan een groep aanmaken', function () {
+    $user = User::factory()->create(['isAdmin' => true]);
     $this->actingAs($user);
 
     $this->post(route('groups.store'), [
-        'name' => 'hoi groep',
-        'description' => 'welkom gng',
-        'deadline' => '2027-09-23',
+        'name'        => 'Testgroep',
+        'description' => 'Beschrijving',
+        'deadline'    => '2027-09-23',
     ])->assertRedirect(route('groups.groups'));
+
+    $this->assertDatabaseHas('groups', ['name' => 'Testgroep']);
 });
 
-test('kijkt of je een group kan aanpassen', function () {
-    $user = User::factory()->create([
-        'isAdmin' => true,
-    ]);
+test('een admin kan een groep bewerken', function () {
+    $user  = User::factory()->create(['isAdmin' => true]);
+    $group = Group::factory()->create(['name' => 'Oude naam']);
 
     $this->actingAs($user);
 
-    $group = Group::factory()->create([
-        'name' => 'bla bla bla',
-    ]);
+    $this->get(route('groups.edit', $group))->assertOk();
 
-    $getResponse = $this->get(route('groups.edit', $group));
-    $getResponse->assertOk();
+    $this->put(route('groups.update', $group), ['name' => 'Nieuwe naam'])
+        ->assertRedirect(route('groups.groups'));
 
-    $putResponse = $this->put(route('groups.update', $group), [
-        'name' => 'blub blub',
-    ]);
+    $this->assertDatabaseHas('groups', ['id' => $group->id, 'name' => 'Nieuwe naam']);
+});
 
-    $putResponse->assertRedirect();
+test('een admin kan een groep verwijderen', function () {
+    $user  = User::factory()->create(['isAdmin' => true]);
+    $group = Group::factory()->create();
 
-    $this->assertDatabaseHas('groups', [
-        'id' => $group->id,
-        'name' => 'blub blub',
-    ]);
+    $this->actingAs($user)
+        ->delete(route('groups.delete', $group))
+        ->assertRedirect(route('groups.groups'));
+
+    $this->assertDatabaseMissing('groups', ['id' => $group->id]);
 });

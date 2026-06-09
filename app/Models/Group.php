@@ -2,14 +2,13 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Notifications\Notifiable;
+use Illuminate\Database\Eloquent\Model;
 
 class Group extends Model
 {
-    /** @use HasFactory<GroupFactory> */
-    use HasFactory, Notifiable;
+    use HasFactory;
+
     protected $fillable = ['name', 'description', 'deadline'];
 
     public function users()

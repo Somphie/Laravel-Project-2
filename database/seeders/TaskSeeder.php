@@ -34,7 +34,7 @@ class TaskSeeder extends Seeder
             'naam' => 'Task 3',
             'content' => 'Content for Task 3',
             'status' => 0,
-            'prioriteit' => 3,
+            'prioriteit' => 2,
             'deadline' => now()->addDays(7),
         ]);
         Task::create([
@@ -42,7 +42,7 @@ class TaskSeeder extends Seeder
             'naam' => 'Task 4',
             'content' => 'Content for Task 4',
             'status' => 0,
-            'prioriteit' => 3,
+            'prioriteit' => 2,
             'deadline' => now()->addDays(7),
         ]);
     }

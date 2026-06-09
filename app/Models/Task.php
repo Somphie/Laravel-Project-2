@@ -2,15 +2,14 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Notifications\Notifiable;
 
 class Task extends Model
-{ 
-     /** @use HasFactory<TaskFactory> */
-    use HasFactory, Notifiable;
+{
+    use HasFactory;
+
     protected $fillable = [
         'user_id',
         'group_id',
@@ -18,11 +17,16 @@ class Task extends Model
         'content',
         'status',
         'prioriteit',
-        'deadline'
+        'deadline',
     ];
 
-    public function user()
+    public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function group(): BelongsTo
+    {
+        return $this->belongsTo(Group::class);
     }
 }

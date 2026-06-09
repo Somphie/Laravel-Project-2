@@ -15,7 +15,7 @@
                         value="{{ $group->name }}" required>
 
                     <label class="text-2xl text-white">Beschrijving</label>
-                    <input class="bg-zinc-400 w-140 h-90 rounded-lg text-white shadow-lg" name="content" type="text"
+                    <input class="bg-zinc-400 w-140 h-90 rounded-lg text-white shadow-lg" name="description" type="text"
                         value="{{ $group->description }}">
                 </div>
 

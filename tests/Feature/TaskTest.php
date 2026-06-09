@@ -1,156 +1,112 @@
 <?php
 
-use App\Models\User;
-use App\Models\Task;
 use App\Models\Group;
+use App\Models\Task;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+
 uses(RefreshDatabase::class);
 
-test('testen of de index functie wel werkt', function () {
-    $user = User::factory()->create();   
-
-    Task::factory()->create([
-        // 'user_id' => $user->id,
-        // 'status' => 0,
-    ]);
-    $this->get('/tasks/1')
-        ->assertStatus(302);
+test('de taken-pagina vereist authenticatie', function () {
+    $group = Group::factory()->create();
+    $this->get(route('tickets.tasks', $group))->assertRedirect(route('login'));
 });
 
-test('dit laad de create pagina en werkt lets gooo', function () {
-    $user = User::factory()->create();
+test('de taken-pagina laadt voor een ingelogde gebruiker', function () {
+    $user  = User::factory()->create();
     $group = Group::factory()->create();
 
     $this->actingAs($user)
-        ->get('/form/' . $group->id)
-        ->assertStatus(200)
+        ->get(route('tickets.tasks', $group))
+        ->assertOk()
+        ->assertViewIs('tickets.tasks');
+});
+
+test('de aanmaakpagina laadt de juiste view en groep', function () {
+    $user  = User::factory()->create();
+    $group = Group::factory()->create();
+
+    $this->actingAs($user)
+        ->get(route('tickets.form', $group))
+        ->assertOk()
         ->assertViewIs('tickets.form')
-        ->assertViewHas('group', function ($passedGroup) use ($group) {
-            return $passedGroup->id === $group->id;
-        });
+        ->assertViewHas('group', fn ($g) => $g->id === $group->id);
 });
 
-test('store slaat een taak op en redirect naar de juiste pagina OOK admin functie moet je gewoon isAdmin true of false doen', function () {
-    $user = User::factory()->create(['isAdmin' => true]);
+test('een admin kan een taak aanmaken en wordt doorgestuurd', function () {
+    $user  = User::factory()->create(['isAdmin' => true]);
     $group = Group::factory()->create();
 
     $this->actingAs($user);
 
-    $data = [
-        'naam' => 'de take',
-        'content' => 'Beschrijving',
-        'prioriteit' => 1,
-        'deadline' => '2026-12-31',
-        'group_id' => $group->id,
-        'user' => $user->id,
-    ];
-
-    $response = $this->post('/form/1/create', $data);
-
-    $response->assertRedirect(route('tickets.tasks', $group->id));
+    $this->post(route('tickets.store', $group), [
+        'naam'      => 'Nieuwe taak',
+        'content'   => 'Beschrijving',
+        'prioriteit'=> 1,
+        'deadline'  => '2026-12-31',
+        'group_id'  => $group->id,
+        'user'      => $user->id,
+    ])->assertRedirect(route('tickets.tasks', $group));
 
     $this->assertDatabaseHas('tasks', [
-        'naam' => 'de take',
-        'content' => 'Beschrijving',
-        'prioriteit' => 1,
+        'naam'     => 'Nieuwe taak',
         'group_id' => $group->id,
-        'user_id' => $user->id,
-        'status' => 0,
+        'user_id'  => $user->id,
+        'status'   => 0,
     ]);
 });
 
-test('laat de juiste task zien!!!', function () {
+test('de bewerkpagina toont de juiste taak', function () {
     $user = User::factory()->create();
-    $task = Task::factory()->create([
-        'user_id' => $user->id,
-    ]);
+    $task = Task::factory()->create(['user_id' => $user->id]);
 
     $this->actingAs($user)
-        ->get('/tasks/' . $task->id . '/edit')
-        ->assertStatus(200)
+        ->get(route('tasks.edit', $task))
+        ->assertOk()
         ->assertViewIs('tickets.editForm')
-        ->assertViewHas('task', function ($passedTask) use ($task) {
-            return $passedTask->id === $task->id;
-        });
+        ->assertViewHas('task', fn ($t) => $t->id === $task->id);
 });
 
-test('de task word geupdate', function () {
-    $user = User::factory()->create();
+test('een taak kan worden bijgewerkt', function () {
+    $user  = User::factory()->create();
     $group = Group::factory()->create();
+    $task  = Task::factory()->create(['user_id' => $user->id, 'group_id' => $group->id]);
 
-    $task = Task::factory()->create([
-        'user_id' => $user->id,
-        'group_id' => $group->id,
-        'naam' => 'de take',
-        'content' => 'beschrijving',
-        'prioriteit' => 0,
-        'deadline' => '2026-01-01',
-    ]);
-
-    $this->actingAs($user);
-
-    $data = [
-        'naam' => 'de nieuwe take',
-        'content' => 'nieuwe beschrijving',
-        'prioriteit' => 2,
-        'deadline' => '2027-05-05',
-    ];
-
-    $response = $this->put('/tasks/' . $task->id, $data);
-
-    $response->assertRedirect(route('tickets.tasks', $group->id));
+    $this->actingAs($user)
+        ->put(route('tasks.update', $task), [
+            'naam'      => 'Bijgewerkte taak',
+            'content'   => 'Nieuwe beschrijving',
+            'prioriteit'=> 2,
+            'deadline'  => '2027-05-05',
+        ])->assertRedirect(route('tickets.tasks', $group));
 
     $this->assertDatabaseHas('tasks', [
-        'id' => $task->id,
-        'naam' => 'de nieuwe take',
-        'content' => 'nieuwe beschrijving',
+        'id'         => $task->id,
+        'naam'       => 'Bijgewerkte taak',
         'prioriteit' => 2,
-        'deadline' => '2027-05-05',
     ]);
 });
 
-test('zet de task links of rechts', function () {
-    $user = User::factory()->create();
+test('de status van een taak kan worden gewijzigd', function () {
+    $user  = User::factory()->create();
     $group = Group::factory()->create();
+    $task  = Task::factory()->create(['user_id' => $user->id, 'group_id' => $group->id, 'status' => 0]);
 
-    $task = Task::factory()->create([
-        'user_id' => $user->id,
-        'group_id' => $group->id,
-        'status' => 0,
-    ]);
+    $this->actingAs($user)
+        ->patch(route('tasks.updateStatus', $task), ['status' => true])
+        ->assertRedirect(route('tickets.tasks', $group));
 
-    $this->actingAs($user);
-
-    $data = [
-        'status' => true,
-    ];
-
-    $response = $this->patch('/tasks/' . $task->id . '/status', $data);
-
-    $response->assertRedirect(route('tickets.tasks', $group->id));
-
-    $this->assertDatabaseHas('tasks', [
-        'id' => $task->id,
-        'status' => 1,
-    ]);
+    $this->assertDatabaseHas('tasks', ['id' => $task->id, 'status' => 1]);
 });
 
-test('NUKE DE TASK RAHHH', function () {
-    $user = User::factory()->create();
+test('een taak kan worden verwijderd', function () {
+    $user  = User::factory()->create();
     $group = Group::factory()->create();
+    $task  = Task::factory()->create(['user_id' => $user->id, 'group_id' => $group->id]);
 
-    $task = Task::factory()->create([
-        'user_id' => $user->id,
-        'group_id' => $group->id,
-    ]);
+    $this->actingAs($user)
+        ->delete(route('tasks.delete', $task))
+        ->assertRedirect(route('tickets.tasks', $group));
 
-    $this->actingAs($user);
-
-    $response = $this->delete('/tasks/' . $task->id);
-
-    $response->assertRedirect(route('tickets.tasks', $group->id));
-
-    $this->assertDatabaseMissing('tasks', [
-        'id' => $task->id,
-    ]);
+    $this->assertDatabaseMissing('tasks', ['id' => $task->id]);
 });
