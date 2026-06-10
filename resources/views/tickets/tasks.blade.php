@@ -58,8 +58,8 @@
         </form>
 
         <div class="flex flex-row justify-evenly h-155">
-            <div class="flex flex-col ">
-                <div class="flex items-center bg-zinc-500 h-19/20 w-22/20 rounded-t-lg flex-col">
+            <div class="flex items-center bg-zinc-500 h-19/20 w-2/5 rounded-lg flex-col">
+                <div class="flex items-center bg-zinc-500 h-19/20 rounded-t-lg flex-col">
                     <h1 class="flex justify-center font-bold text-5xl text-white">Taken</h1>
                     @if ($tasksNietAf && count($tasksNietAf) > 0)
                         <ul class="overflow-auto scrollbar-none">
@@ -116,7 +116,7 @@
                         <p>Geen onvoltooide taken.</p>
                     @endif
                 </div>
-                <a class=" bg-blue-900 w-11/10 rounded-b-lg text-white flex justify-center"
+                <a class=" bg-blue-900 w-full rounded-b-lg text-white flex justify-center"
                     href="{{ route('tickets.form', $group->id) }}">
                     <span class="">Nieuwe Taak</span>
                 </a>

@@ -15,34 +15,106 @@ class TaskSeeder extends Seeder
     {
         Task::create([
             'group_id' => 1,
-            'naam' => 'Task 1',
-            'content' => 'Content for Task 1',
+            'naam' => 'Login pagina toevoegen',
+            'content' => 'Voeg een login pagina toe.',
+            'status' => 1,
+            'prioriteit' => 2,
+            'deadline' => now()->addDays(7),
+        ]);
+        Task::create([
+            'group_id' => 1,
+            'naam' => 'Authenticatie implementeren',
+            'content' => 'Implementeer authenticatie.',
+            'status' => 1,
+            'prioriteit' => 1,
+            'deadline' => now()->addDays(7),
+        ]);
+        Task::create([
+            'group_id' => 1,
+            'naam' => 'Registratie pagina toevoegen',
+            'content' => 'Voeg een registratie pagina toe.',
             'status' => 0,
             'prioriteit' => 2,
             'deadline' => now()->addDays(7),
         ]);
         Task::create([
             'group_id' => 1,
-            'naam' => 'Task 2',
-            'content' => 'Content for Task 2',
-            'status' => 1,
+            'naam' => 'Profiel pagina toevoegen',
+            'content' => 'Voeg een profiel pagina toe.',
+            'status' => 0,
+            'prioriteit' => 2,
+            'deadline' => now()->addDays(7),
+        ]);
+        Task::create([
+            'group_id' => 1,
+            'naam' => 'Wachtwoord reset functionaliteit',
+            'content' => 'Implementeer wachtwoord reset.',
+            'status' => 0,
             'prioriteit' => 1,
             'deadline' => now()->addDays(7),
         ]);
         Task::create([
-            'group_id' => 3,
-            'naam' => 'Task 3',
-            'content' => 'Content for Task 3',
+            'group_id' => 2,
+            'naam' => 'Winkelmandje toevoegen',
+            'content' => 'Voeg een winkelmandje toe.',
             'status' => 0,
             'prioriteit' => 2,
             'deadline' => now()->addDays(7),
         ]);
         Task::create([
             'group_id' => 2,
-            'naam' => 'Task 4',
-            'content' => 'Content for Task 4',
+            'naam' => 'Bestelling plaatsen',
+            'content' => 'Implementeer bestelling plaatsen.',
             'status' => 0,
+            'prioriteit' => 1,
+            'deadline' => now()->addDays(7),
+        ]);
+        Task::create([
+            'group_id' => 2,
+            'naam' => 'Producten weergeven',
+            'content' => 'Voeg een pagina toe waar producten worden weergegeven.',
+            'status' => 1,
             'prioriteit' => 2,
+            'deadline' => now()->addDays(7),
+        ]);
+        Task::create([
+            'group_id' => 2,
+            'naam' => 'Betalingsgateway integreren',
+            'content' => 'Integreer een betalingsgateway.',
+            'status' => 1,
+            'prioriteit' => 1,
+            'deadline' => now()->addDays(7),
+        ]);
+        Task::create([
+            'group_id' => 3,
+            'naam' => 'Bedrijven zoeken',
+            'content' => 'Zoek naar beschikbare bedrijven.',
+            'status' => 1,
+            'prioriteit' => 1,
+            'deadline' => now()->addDays(7),
+        ]);
+        Task::create([
+            'group_id' => 3,
+            'naam' => 'Mails versturen',
+            'content' => 'Verstuur mails.',
+            'status' => 1,
+            'prioriteit' => 1,
+            'deadline' => now()->addDays(7),
+        ]);
+        Task::create([
+            'group_id' => 3,
+            'naam' => 'Afspraak maken',
+            'content' => 'Maak een afspraak.',
+            'status' => 0,
+            'prioriteit' => 1,
+            'deadline' => now()->addDays(7),
+        ]);
+        Task::create([
+            'group_id' => 3,
+            'naam' => 'Contract ontvangen',
+            'content' => 'Ontvang contract.',
+            'status' => 0,
+            'prioriteit' => 1,
             'deadline' => now()->addDays(7),
         ]);
     }

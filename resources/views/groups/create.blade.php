@@ -24,7 +24,7 @@
 
             <details class="flex flex-col bg-zinc-400 rounded-lg h-25 ">
 
-              <summary class="mt-8">Collabarateurs</summary>
+              <summary class="mt-8">Collaborateurs</summary>
               <div class="flex flex-col h-50 bg-zinc-400 mt-5 ">
                 @if($users)
                   @foreach($users as $user)
@@ -34,7 +34,7 @@
                     </div>
                   @endforeach
                 @else
-                  <p class="text-white">No users found.</p>
+                  <p class="text-white">Geen users gevonden.</p>
                 @endif
               </div>
             </details>
@@ -43,9 +43,7 @@
           <div class="h-4/4 justify-end mb-7 flex flex-col">
             <label class="text-2xl text-white ">Deadline</label>
             <input class="bg-zinc-400 w-140 h-25 rounded-lg text-white shadow-lg" name="deadline" type="Date">
-            <button class="bg-blue-900 w-140 h-25 rounded-lg text-white shadow-lg text-2xl mt-5" type="submit">Taak
-              opslaan
-            </button>
+            <button class="bg-blue-900 w-140 h-25 rounded-lg text-white shadow-lg text-2xl mt-5" type="submit">Groep opslaan</button>
           </div>
 
       </form>

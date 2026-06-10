@@ -10,9 +10,9 @@ class UserSeeder extends Seeder
 {
     public function run(): void
     {
-        User::create(['name' => 'Sam',          'email' => 'sam@test.nl',        'password' => Hash::make('password'), 'isAdmin' => true]);
-        User::create(['name' => 'Sophie',       'email' => 'sophie@test.nl',     'password' => Hash::make('password'), 'isAdmin' => true]);
-        User::create(['name' => 'Bram',         'email' => 'bram@test.nl',       'password' => Hash::make('password'), 'isAdmin' => true]);
-        User::create(['name' => 'Bas van Cleef','email' => 'gewoonbas@test.nl',  'password' => Hash::make('password'), 'isAdmin' => false]);
+        User::create(['name' => 'User', 'email' => 'user@test.nl', 'password' => Hash::make('password'), 'isAdmin' => false]);
+        User::create(['name' => 'User2', 'email' => 'user2@test.nl', 'password' => Hash::make('password'), 'isAdmin' => false]);
+        User::create(['name' => 'Jan Software', 'email' => 'jan.software@test.nl', 'password' => Hash::make('password'), 'isAdmin' => false]);
+        User::create(['name' => 'Admin','email' => 'admin@test.nl', 'password' => Hash::make('password'), 'isAdmin' => true]);
     }
 }

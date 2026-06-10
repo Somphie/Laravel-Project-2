@@ -10,14 +10,14 @@ class GroupSeeder extends Seeder
 {
     public function run(): void
     {
-        $groep1 = Group::create(['name' => 'Groep 1', 'description' => 'Welkom in de groep',                     'deadline' => now()->addDays(7)]);
-        $groep2 = Group::create(['name' => 'Groep 2', 'description' => 'Je bent NIET welkom in deze groep',      'deadline' => now()->addDays(7)]);
-        $groep3 = Group::create(['name' => 'Groep 3', 'description' => 'Je bent misschien welkom in deze groep', 'deadline' => now()->addDays(7)]);
+        $groep1 = Group::create(['name' => 'Bam4a24', 'description' => 'De takenwebsite', 'deadline' => now()->addDays(7)]);
+        $groep2 = Group::create(['name' => 'Bam4a25', 'description' => 'Winkelproject', 'deadline' => now()->addDays(7)]);
+        $groep3 = Group::create(['name' => 'Stage', 'description' => 'Stage', 'deadline' => now()->addDays(7)]);
 
         $users = User::all();
 
-        $groep1->users()->attach($users->whereIn('name', ['Sam', 'Sophie'])->pluck('id'));
-        $groep2->users()->attach($users->whereIn('name', ['Sophie', 'Bram'])->pluck('id'));
+        $groep1->users()->attach($users->whereIn('name', ['User', 'User2', 'Jan Software'])->pluck('id'));
+        $groep2->users()->attach($users->whereIn('name', ['User2', 'Admin', 'Jan Software'])->pluck('id'));
         $groep3->users()->attach($users->pluck('id'));
     }
 }
